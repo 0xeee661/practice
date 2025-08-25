@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Quotes{% endblock title %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'quotes/quotes_styles.css' %}">
+{% endblock styles %}
+
+{% block content %}
+
+<ul>
+  {% for quote in quotes %}
+  <li><h2><a href="{% url 'week_days' quote.id %}">{{ quote.name | title}}</a></h2></li>
+  {% endfor %}
+</ul>
+
+{% endblock content %}
